@@ -29,56 +29,78 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    /* Container dengan Grid 2 Kolom */
+    /* Container Utama dengan 3 Kolom */
     .main-container {
-      max-width: 1200px; 
+      max-width: 1400px; /* Diperlebar agar muat 3 kolom dengan lega */
       margin: 0 auto; 
       display: grid;
-      grid-template-columns: 1.8fr 1.2fr; /* Konten kiri lebih luas, sidebar kanan lebih ramping */
-      gap: 30px; 
+      /* Kolom 1 (Kiri): 1 bagian, Kolom 2 (Tengah): 2 bagian, Kolom 3 (Kanan): 1.2 bagian */
+      grid-template-columns: 1fr 2fr 1.2fr; 
+      gap: 25px; 
       padding: 0 20px;
     }
 
-    /* Area Konten Utama (Kiri) */
-    .content-area {
+    /* Style Umum untuk Box Konten & Sidebar */
+    .content-area, .sidebar-left, .sidebar-right {
       background: white; 
-      padding: 30px; 
+      padding: 25px; 
       border-radius: 16px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
       height: fit-content;
     }
-    
+
+    /* Kolom Tengah (Konten Utama) */
     .content-area h1 { 
       margin-bottom: 15px; 
       color: #212121; 
-      font-size: 28px; 
+      font-size: 26px; 
     }
     
     .content-area p { 
       line-height: 1.7; 
       color: #555; 
       margin-bottom: 15px; 
-      font-size: 16px; 
+      font-size: 15px; 
     }
 
-    /* Area Sidebar Kuis (Kanan) */
-    .sidebar {
-      background: white; 
-      padding: 20px; 
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
-      height: fit-content;
-    }
-    
-    .sidebar h3 {
-      font-size: 18px; 
+    /* Judul untuk Semua Sidebar */
+    .sidebar-left h3, .sidebar-right h3 {
+      font-size: 16px; 
       color: #b71c1c; 
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       border-bottom: 2px solid #f0f0f0; 
       padding-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    /* Iframe Styling agar Pas di Sidebar */
+    /* Isi Antarmuka Sidebar Kiri (Menu Navigasi / Link) */
+    .sidebar-left ul {
+      list-style: none;
+    }
+
+    .sidebar-left ul li {
+      margin-bottom: 10px;
+    }
+
+    .sidebar-left ul li a {
+      text-decoration: none;
+      color: #555;
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-left ul li a:hover {
+      background-color: #fff8f8;
+      color: #b71c1c;
+      padding-left: 16px;
+    }
+
+    /* Iframe Kuis Sidebar Kanan */
     .quiz-iframe {
       width: 100%;
       height: 580px;
@@ -86,34 +108,62 @@
       border-radius: 12px;
     }
 
-    /* Responsive: Jika dibuka di HP, Sidebar otomatis pindah ke bawah konten */
+    /* Responsive Layout untuk Tablet & HP */
+    @media (max-width: 1024px) {
+      /* Di tablet, ubah jadi 2 kolom dulu (Sidebar kiri sembunyi/pindah) */
+      .main-container {
+        grid-template-columns: 1.8fr 1.2fr;
+      }
+      .sidebar-left {
+        grid-column: span 2; /* Pindah ke paling bawah full width */
+      }
+    }
+
     @media (max-width: 768px) { 
+      /* Di HP, semua kolom otomatis menumpuk vertikal ke bawah */
       .main-container { 
         grid-template-columns: 1fr; 
       } 
+      .sidebar-left {
+        grid-column: span 1;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- HEADER WEBSITE -->
   <header>
     <h1>Portal Edukasi Nusantara</h1>
   </header>
 
+  <!-- GRID UTAMA (3 KOLOM) -->
   <div class="main-container">
     
+    <!-- 1. SIDEBAR SEBELAH KIRI (Navigasi / Informasi Tambahan) -->
+    <aside class="sidebar-left">
+      <h3>Daftar Materi</h3>
+      <ul>
+        <li><a href="#"># Sejarah Pancasila</a></li>
+        <li><a href="#"># Butir-Butir Pengamalan</a></li>
+        <li><a href="#"># Lambang & Simbol Negara</a></li>
+        <li><a href="#"># Tokoh Perumus Pancasila</a></li>
+      </ul>
+    </aside>
+    
+    <!-- 2. KONTEN UTAMA DI TENGAH -->
     <main class="content-area">
       <h1>Mengenal Nilai-Nilai Luhur Pancasila</h1>
       <p>Pancasila bukan sekadar pajangan dinding atau teks yang dibaca saat upacara hari Senin. Pancasila adalah fondasi, pandangan hidup, dan jiwa dari bangsa Indonesia.</p>
       <p>Setiap silanya mengandung poin penting yang mengatur bagaimana kita berhubungan dengan Tuhan, sesama manusia, menjaga persatuan, bermusyawarah, hingga mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.</p>
-      <p>Mari kita jaga bersama nilai-nilai ini dalam kehidupan sehari-hari demi keutuhan bangsa. Anda juga bisa menguji pemahaman Anda seputar ideologi negara melalui kuis interaktif yang tersedia.</p>
+      <p>Mari kita jaga bersama nilai-nilai ini dalam kehidupan sehari-hari demi keutuhan bangsa. Anda juga bisa menguji pemahaman Anda seputar ideologi negara melalui kuis interaktif yang tersedia di panel sebelah kanan.</p>
     </main>
 
-    <aside class="sidebar">
+    <!-- 3. SIDEBAR SEBELAH KANAN (Tempat Kuis Google Script Anda) -->
+    <aside class="sidebar-right">
       <h3>Pojok Kuis Interaktif</h3>
-      
+      <!-- Menampilkan Kuis dari Google Apps Script Anda -->
       <iframe class="quiz-iframe" src="https://script.google.com/macros/s/AKfycbwq47kh5cI_4M7M8k5h1chSejDQM-wdSGXhIHkK0UWfWdNKkksv5JaHyijnQWqEmh-omg/exec"></iframe>
-      
     </aside>
 
   </div>
