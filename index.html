@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Edukasi Nusantara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- STYLE UTAMA WEBSITE --- */
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+    }
+    
+    body { 
+      background-color: #f8f9fa; 
+      color: #333; 
+    }
+    
+    header {
+      background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%);
+      color: white; 
+      padding: 25px; 
+      text-align: center; 
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Container dengan Grid 2 Kolom */
+    .main-container {
+      max-width: 1200px; 
+      margin: 0 auto; 
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr; /* Konten kiri lebih luas, sidebar kanan lebih ramping */
+      gap: 30px; 
+      padding: 0 20px;
+    }
+
+    /* Area Konten Utama (Kiri) */
+    .content-area {
+      background: white; 
+      padding: 30px; 
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+      height: fit-content;
+    }
+    
+    .content-area h1 { 
+      margin-bottom: 15px; 
+      color: #212121; 
+      font-size: 28px; 
+    }
+    
+    .content-area p { 
+      line-height: 1.7; 
+      color: #555; 
+      margin-bottom: 15px; 
+      font-size: 16px; 
+    }
+
+    /* Area Sidebar Kuis (Kanan) */
+    .sidebar {
+      background: white; 
+      padding: 20px; 
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+      height: fit-content;
+    }
+    
+    .sidebar h3 {
+      font-size: 18px; 
+      color: #b71c1c; 
+      margin-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0; 
+      padding-bottom: 8px;
+    }
+
+    /* Iframe Styling agar Pas di Sidebar */
+    .quiz-iframe {
+      width: 100%;
+      height: 580px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    /* Responsive: Jika dibuka di HP, Sidebar otomatis pindah ke bawah konten */
+    @media (max-width: 768px) { 
+      .main-container { 
+        grid-template-columns: 1fr; 
+      } 
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portal Edukasi Nusantara</h1>
+  </header>
+
+  <div class="main-container">
+    
+    <main class="content-area">
+      <h1>Mengenal Nilai-Nilai Luhur Pancasila</h1>
+      <p>Pancasila bukan sekadar pajangan dinding atau teks yang dibaca saat upacara hari Senin. Pancasila adalah fondasi, pandangan hidup, dan jiwa dari bangsa Indonesia.</p>
+      <p>Setiap silanya mengandung poin penting yang mengatur bagaimana kita berhubungan dengan Tuhan, sesama manusia, menjaga persatuan, bermusyawarah, hingga mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.</p>
+      <p>Mari kita jaga bersama nilai-nilai ini dalam kehidupan sehari-hari demi keutuhan bangsa. Anda juga bisa menguji pemahaman Anda seputar ideologi negara melalui kuis interaktif yang tersedia.</p>
+    </main>
+
+    <aside class="sidebar">
+      <h3>Pojok Kuis Interaktif</h3>
+      
+      <iframe class="quiz-iframe" src="https://script.google.com/macros/s/AKfycbz6GAMXNb6T7Rn3coZhi3t_SijoqjyMHjv-ie25dnIEGI1f1iKS99vfxSzV1_euxuL3PA/exec"></iframe>
+      
+    </aside>
+
+  </div>
+
+</body>
+</html>
