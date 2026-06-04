@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Edukasi Nusantara</title>
+  <title>Portal Edukasi & Kuis Interaktif</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   
   <style>
@@ -23,80 +23,126 @@
     header {
       background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%);
       color: white; 
-      padding: 25px; text-align: center; margin-bottom: 30px;
+      padding: 25px; 
+      text-align: center; 
+      margin-bottom: 30px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    /* Layout 3 Kolom */
+    /* Container dengan Grid 2 Kolom (Kiri: Sidebar, Kanan: Konten Utama) */
     .main-container {
-      max-width: 1400px; 
+      max-width: 1300px; 
       margin: 0 auto; 
       display: grid;
-      grid-template-columns: 1fr 2fr 1.2fr; 
+      grid-template-columns: 1fr 2.5fr; /* Sidebar lebih ramping, konten kanan lebih lebar */
       gap: 25px; 
       padding: 0 20px;
     }
 
-    /* Style Box Konten & Sidebar */
-    .content-area, .sidebar-left, .sidebar-right {
+    /* Area Kiri: Sidebar (Tempat Menu & Tombol Kuis) */
+    .sidebar-left {
       background: white; 
       padding: 25px; 
       border-radius: 16px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
       height: fit-content;
     }
-
-    /* Kolom Tengah (Konten Utama) */
-    .content-area h1 { margin-bottom: 15px; color: #212121; font-size: 26px; }
-    .content-area p { line-height: 1.7; color: #555; margin-bottom: 15px; font-size: 15px; }
-
-    /* Judul Sidebar */
-    .sidebar-left h3, .sidebar-right h3 {
-      font-size: 16px; color: #b71c1c; margin-bottom: 15px;
-      border-bottom: 2px solid #f0f0f0; padding-bottom: 8px;
-      text-transform: uppercase; letter-spacing: 0.5px;
-    }
-
-    /* Menu Sidebar Kiri */
-    .sidebar-left ul { list-style: none; }
-    .sidebar-left ul li { margin-bottom: 10px; }
-    .sidebar-left ul li a {
-      text-decoration: none; color: #555; font-size: 14px; font-weight: 600;
-      display: block; padding: 8px 12px; border-radius: 8px; transition: all 0.2s;
-    }
-    .sidebar-left ul li a:hover { background-color: #fff8f8; color: #b71c1c; padding-left: 16px; }
-
-    /* --- STYLE ELEMEN KUIS (SIDEBAR KANAN) --- */
-    .progress-container { width: 100%; background-color: #f0f0f0; border-radius: 10px; height: 6px; margin-bottom: 15px; overflow: hidden; }
-    .progress-bar { height: 100%; background: #e53935; width: 0%; transition: width 0.3s; }
-    .question-number { font-size: 11px; color: #757575; font-weight: 600; margin-bottom: 5px; text-transform: uppercase; }
-    .question { font-size: 15px; color: #212121; margin-bottom: 15px; font-weight: 700; line-height: 1.4; }
-    .options-list { display: flex; flex-direction: column; gap: 8px; }
     
-    .option-btn {
-      width: 100%; padding: 10px 12px; background-color: #ffffff; border: 2px solid #e0e0e0;
-      border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; color: #424242;
-      text-align: left; transition: all 0.2s;
+    .sidebar-left h3 {
+      font-size: 16px; 
+      color: #b71c1c; 
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0; 
+      padding-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .option-btn:hover:not(:disabled) { border-color: #b71c1c; background-color: #fff8f8; }
-    .option-btn.correct { background-color: #e8f5e9; border-color: #2e7d32; color: #1b5e20; }
-    .option-btn.wrong { background-color: #ffebee; border-color: #c62828; color: #b71c1c; }
-    
-    .btn-action {
-      display: none; width: 100%; padding: 10px; background: #1976D2; color: white;
-      border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 12px;
-    }
-    #result-screen { display: none; text-align: center; padding: 10px 0; }
-    .score-badge { font-size: 36px; font-weight: 700; color: #2e7d32; margin: 8px 0; }
 
-    /* Responsive Layout */
-    @media (max-width: 1024px) {
-      .main-container { grid-template-columns: 1.8fr 1.2fr; }
-      .sidebar-left { grid-column: span 2; }
+    /* Menu Kuis di Sidebar */
+    .quiz-menu {
+      list-style: none;
     }
+
+    .quiz-menu li {
+      margin-bottom: 12px;
+    }
+
+    /* Tombol Pemicu Kuis */
+    .quiz-link {
+      width: 100%;
+      text-align: left;
+      background: #f5f5f5;
+      border: 2px solid transparent;
+      color: #424242;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-link:hover {
+      background-color: #fff8f8;
+      border-color: #b71c1c;
+      color: #b71c1c;
+    }
+
+    /* Efek tombol ketika sedang aktif/dipilih */
+    .quiz-link.active {
+      background-color: #b71c1c;
+      color: white;
+      border-color: #b71c1c;
+      box-shadow: 0 4px 12px rgba(183, 28, 28, 0.2);
+    }
+
+    /* Area Kanan: Konten Utama (Tempat Menampilkan Hasil Klik) */
+    .content-area {
+      background: white; 
+      padding: 20px; 
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Iframe Pembungkus Kuis Google Script */
+    .quiz-iframe {
+      width: 100%;
+      flex-grow: 1; /* Memenuhi tinggi container secara otomatis */
+      min-height: 580px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    /* Tampilan Awal Sebelum Tombol Diklik */
+    .welcome-screen {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .welcome-screen h1 {
+      font-size: 28px;
+      color: #212121;
+      margin-bottom: 15px;
+    }
+
+    .welcome-screen p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    /* Responsive untuk Handphone */
     @media (max-width: 768px) { 
-      .main-container { grid-template-columns: 1fr; } 
-      .sidebar-left { grid-column: span 1; }
+      .main-container { 
+        grid-template-columns: 1fr; 
+      } 
     }
   </style>
 </head>
@@ -109,110 +155,72 @@
   <div class="main-container">
     
     <aside class="sidebar-left">
-      <h3>Daftar Materi</h3>
-      <ul>
-        <li><a href="#"># Sejarah Pancasila</a></li>
-        <li><a href="#"># Butir-Butir Pengamalan</a></li>
-        <li><a href="#"># Lambang & Simbol Negara</a></li>
-        <li><a href="#"># Tokoh Perumus Pancasila</a></li>
+      <h3>Daftar Aktivitas</h3>
+      <ul class="quiz-menu">
+        <li>
+          <button class="quiz-link active" onclick="showMateri(this)">
+            📖 Baca Materi Utama
+          </button>
+        </li>
+        <li>
+          <button class="quiz-link" onclick="loadQuiz('https://script.google.com/macros/s/AKfycbwFKgIy91tLSKXCP0rgw-wZwIhYM1BeQFqHH5W7zs-sYL4DinsvyvW7zvKItZx0UWcAeg/exec', this)">
+            📝 Mulai Kuis Pancasila
+          </button>
+        </li>
       </ul>
     </aside>
     
-    <main class="content-area">
-      <h1>Mengenal Nilai-Nilai Luhur Pancasila</h1>
-      <p>Pancasila bukan sekadar pajangan dinding atau teks yang dibaca saat upacara hari Senin. Pancasila adalah fondasi, pandangan hidup, dan jiwa dari bangsa Indonesia.</p>
-      <p>Setiap silanya mengandung poin penting yang mengatur bagaimana kita berhubungan dengan Tuhan, sesama manusia, menjaga persatuan, bermusyawarah, hingga mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.</p>
-      <p>Mari kita jaga bersama nilai-nilai ini dalam kehidupan sehari-hari demi keutuhan bangsa. Anda juga bisa menguji pemahaman Anda seputar ideologi negara melalui kuis interaktif yang tersedia di panel sebelah kanan.</p>
-    </main>
-
-    <aside class="sidebar-right">
-      <h3>Pojok Kuis Interaktif</h3>
+    <main class="content-area" id="main-content">
       
-      <div id="quiz-screen">
-        <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
-        <div class="question-number" id="q-num">Soal 1</div>
-        <div class="question" id="question-text">Memuat soal...</div>
-        <div class="options-list" id="options-container"></div>
-        <button class="btn-action" id="next-btn" onclick="nextQuestion()">Soal Selanjutnya</button>
+      <div class="welcome-screen" id="materi-view">
+        <h1>Mengenal Nilai-Nilai Luhur Pancasila</h1>
+        <p>Pancasila bukan sekadar pajangan dinding atau teks yang dibaca saat upacara hari Senin. Pancasila adalah fondasi, pandangan hidup, dan jiwa dari bangsa Indonesia.</p>
+        <p>Setiap silanya mengandung poin penting yang mengatur bagaimana kita berhubungan dengan Tuhan, sesama manusia, menjaga persatuan, bermusyawarah, hingga mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.</p>
+        <p>Mari kita jaga bersama nilai-nilai ini dalam kehidupan sehari-hari demi keutuhan bangsa.</p>
+        <p><strong>Petunjuk:</strong> Untuk mulai menguji pemahaman Anda, silakan klik tombol <strong>"Mulai Kuis Pancasila"</strong> yang ada di sidebar sebelah kiri!</p>
       </div>
 
-      <div id="result-screen">
-        <div style="font-size:36px;">🎉</div>
-        <h3>Kuis Selesai!</h3>
-        <div class="score-badge" id="score-text">0</div>
-        <p style="color:#616161; font-size:13px; margin-bottom:12px;">Kamu menjawab benar <span id="correct-count">0</span> dari <span id="total-text">0</span> soal</p>
-        <button class="btn-action" id="restart-btn" onclick="restartQuiz()" style="display: block; background:#2e7d32;">Ulangi Kuis</button>
-      </div>
-    </aside>
+    </main>
 
   </div>
 
   <script>
-    const questions = [
-      { question: "Sila pertama Pancasila dilambangkan dengan...", options: ["Pohon Beringin", "Rantai Emas", "Bintang Emas", "Padi dan Kapas"], answer: 2 },
-      { question: "Kemanusiaan yang adil dan beradab adalah bunyi sila ke-...", options: ["Satu", "Dua", "Tiga", "Empat"], answer: 1 },
-      { question: "Tanggal berapakah Hari Lahir Pancasila diperingati?", options: ["1 Juni", "17 Agustus", "1 Oktober", "28 Oktober"], answer: 0 },
-      { question: "Sikap saling menghormati antar umat beragama mencerminkan nilai Pancasila sila ke-...", options: ["Pertama", "Kedua", "Ketiga", "Kelima"], answer: 0 },
-      { question: "Lambang negara Indonesia adalah...", options: ["Bendera Merah Putih", "Burung Garuda", "Bhinneka Tunggal Ika", "Pancasila"], answer: 1 }
-    ];
-
-    let currentQuestionIndex = 0; let score = 0;
-    const questionTextElement = document.getElementById("question-text");
-    const optionsContainer = document.getElementById("options-container");
-    const nextButton = document.getElementById("next-btn");
-    const quizScreen = document.getElementById("quiz-screen");
-    const resultScreen = document.getElementById("result-screen");
-    const scoreText = document.getElementById("score-text");
-    const correctCount = document.getElementById("correct-count");
-    const totalText = document.getElementById("total-text");
-    const progressBar = document.getElementById("progress-bar");
-    const qNumElement = document.getElementById("q-num");
-
-    function loadQuestion() {
-      nextButton.style.display = "none"; optionsContainer.innerHTML = "";
-      const progressPercentage = (currentQuestionIndex / questions.length) * 100;
-      progressBar.style.width = `${progressPercentage}%`;
-      qNumElement.innerText = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+    // Fungsi untuk memuat Kuis Google Script ke dalam Kolom Kanan
+    function loadQuiz(url, element) {
+      const mainContent = document.getElementById('main-content');
       
-      const currentQuestion = questions[currentQuestionIndex];
-      questionTextElement.innerText = currentQuestion.question;
-
-      currentQuestion.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.innerText = option; button.classList.add("option-btn");
-        button.onclick = () => selectAnswer(index, button);
-        optionsContainer.appendChild(button);
-      });
+      // Mengubah isi kolom kanan menjadi Iframe yang berisi Kuis Anda
+      mainContent.innerHTML = `<iframe class="quiz-iframe" src="${url}"></iframe>`;
+      
+      // Mengatur efek visual tombol aktif di sidebar
+      resetActiveButton();
+      element.classList.add('active');
     }
 
-    function selectAnswer(selectedIndex, selectedButton) {
-      const correctIndex = questions[currentQuestionIndex].answer;
-      const allButtons = optionsContainer.children;
-      for (let i = 0; i < allButtons.length; i++) {
-        allButtons[i].disabled = true;
-        if (i === correctIndex) allButtons[i].classList.add("correct");
-      }
-      if (selectedIndex === correctIndex) { score++; } else { selectedButton.classList.add("wrong"); }
-      nextButton.style.display = "block";
+    // Fungsi untuk mengembalikan konten ke Teks Materi Awal
+    function showMateri(element) {
+      const mainContent = document.getElementById('main-content');
+      
+      mainContent.innerHTML = `
+        <div class="welcome-screen" id="materi-view">
+          <h1>Mengenal Nilai-Nilai Luhur Pancasila</h1>
+          <p>Pancasila bukan sekadar pajangan dinding atau teks yang dibaca saat upacara hari Senin. Pancasila adalah fondasi, pandangan hidup, dan jiwa dari bangsa Indonesia.</p>
+          <p>Setiap silanya mengandung poin penting yang mengatur bagaimana kita berhubungan dengan Tuhan, sesama manusia, menjaga persatuan, bermusyawarah, hingga mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.</p>
+          <p>Mari kita jaga bersama nilai-nilai ini dalam kehidupan sehari-hari demi keutuhan bangsa.</p>
+          <p><strong>Petunjuk:</strong> Untuk mulai menguji pemahaman Anda, silakan klik tombol <strong>"Mulai Kuis Pancasila"</strong> yang ada di sidebar sebelah kiri!</p>
+        </div>
+      `;
+      
+      resetActiveButton();
+      element.classList.add('active');
     }
 
-    function nextQuestion() {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) { loadQuestion(); } else { showResult(); }
+    // Fungsi pembantu untuk menghapus status 'active' pada semua tombol sidebar
+    function resetActiveButton() {
+      const links = document.querySelectorAll('.quiz-link');
+      links.forEach(link => link.classList.remove('active'));
     }
-
-    function showResult() {
-      progressBar.style.width = "100%"; quizScreen.style.display = "none"; resultScreen.style.display = "block";
-      const finalScore = Math.round((score / questions.length) * 100);
-      scoreText.innerText = finalScore; correctCount.innerText = score; totalText.innerText = questions.length;
-    }
-
-    function restartQuiz() {
-      currentQuestionIndex = 0; score = 0; quizScreen.style.display = "block"; resultScreen.style.display = "none"; loadQuestion();
-    }
-    
-    // Mulai jalankan kuis pertama kali saat halaman dimuat
-    loadQuestion();
   </script>
+
 </body>
 </html>
